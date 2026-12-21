@@ -1,0 +1,7 @@
+.gradle/
+.idea/
+**/build/
+local.properties
+*.iml
+Formato de pasajes.xlsx
+.github/modernize/
