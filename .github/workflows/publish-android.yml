@@ -1,0 +1,36 @@
+name: Publish Android APK
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - LegalizacionPasajes.apk
+      - .github/workflows/publish-android.yml
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read Android version
+        id: version
+        run: |
+          VERSION_CODE="$(sed -nE 's/^[[:space:]]*versionCode ([0-9]+)$/\1/p' app/build.gradle)"
+          VERSION_NAME="$(sed -nE 's/^[[:space:]]*versionName "([^"]+)"$/\1/p' app/build.gradle)"
+          test -n "$VERSION_CODE"
+          test -n "$VERSION_NAME"
+          echo "code=$VERSION_CODE" >> "$GITHUB_OUTPUT"
+          echo "name=$VERSION_NAME" >> "$GITHUB_OUTPUT"
+      - name: Publish signed APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.version.outputs.code }}" LegalizacionPasajes.apk \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Legalización de pasajes v${{ steps.version.outputs.name }}" \
+            --notes "versionCode: ${{ steps.version.outputs.code }}"

@@ -1,10 +1,12 @@
 package com.pasajes.legalizacion;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DatePickerDialog;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
@@ -12,6 +14,7 @@ import android.graphics.Paint;
 import android.graphics.Typeface;
 import android.graphics.pdf.PdfDocument;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.provider.MediaStore;
@@ -20,6 +23,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.Switch;
@@ -35,6 +39,7 @@ import java.util.List;
 import java.util.Locale;
 
 public final class MainActivity extends Activity {
+    private static final int NOTIFICATION_PERMISSION_REQUEST = 1001;
     private static final int INK = 0xFF173844;
     private static final int MUTED = 0xFF607780;
     private static final int ACCENT = 0xFF176B87;
@@ -67,6 +72,9 @@ public final class MainActivity extends Activity {
         buildScreen();
         loadProfile();
         refreshTrips();
+        AppUpdateService.schedulePeriodicCheck(this);
+        AppUpdateService.checkForUpdates(this);
+        requestNotificationPermission();
     }
 
     @Override
@@ -85,6 +93,12 @@ public final class MainActivity extends Activity {
         content.setOrientation(LinearLayout.VERTICAL);
         content.setPadding(dp(20), dp(20), dp(20), dp(28));
         scroll.addView(content);
+
+        ImageView logo = new ImageView(this);
+        logo.setImageResource(R.drawable.excel_logo);
+        logo.setContentDescription("Logo de Procytec");
+        logo.setScaleType(ImageView.ScaleType.FIT_START);
+        content.addView(logo, params(dp(210), dp(54)));
 
         TextView title = text("Legalización de pasajes", 25, INK, true);
         content.addView(title);
@@ -201,6 +215,15 @@ public final class MainActivity extends Activity {
         addTrip.addView(addButton, fieldParams());
 
         setContentView(scroll);
+    }
+
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                    NOTIFICATION_PERMISSION_REQUEST);
+        }
     }
 
     private LinearLayout section(LinearLayout parent, String heading) {

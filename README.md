@@ -28,4 +28,20 @@ localmente en el teléfono. Si no hubo anticipo, su fecha y valor se dejan en
 blanco en el PDF. El formato conserva la distribución del Excel, su logo,
 encabezado gris, bordes y firma de quien autoriza; los lugares quedan
 verticalmente alineados con sus valores. El icono de la aplicación representa
-un autobús.
+una motocicleta. La pantalla principal también muestra el logo de Procytec.
+
+## Avisos de actualizaciones Android
+
+La aplicación consulta GitHub cada seis horas y muestra una notificación cuando
+encuentra una publicación con un `versionCode` superior al instalado. Al tocar
+el aviso se descarga la APK desde GitHub; Android solicita confirmar la
+instalación y puede pedir permiso para instalar desde esa fuente. Permite las
+notificaciones cuando la aplicación lo solicite.
+
+Para publicar una actualización, incrementa `versionCode` en `app/build.gradle`,
+compila la APK y reemplaza `LegalizacionPasajes.apk` en la raíz del repositorio.
+Al subir ese archivo a `main`, GitHub Actions crea la publicación y adjunta la
+APK. Mantén la misma clave de firma usada para instalar la aplicación; sin ella,
+Android no aceptará la APK como actualización. Las instalaciones anteriores a
+la versión que incorpora esta comprobación deben actualizarse manualmente una
+vez.
