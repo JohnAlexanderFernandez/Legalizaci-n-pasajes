@@ -560,22 +560,27 @@ public final class MainActivity extends Activity {
         title.setTextAlign(Paint.Align.LEFT);
 
         float y = top + titleHeight;
+        drawHeaderRow(canvas, left, y, 15, line);
         drawHeaderField(canvas, "Fecha de legalización:", displayExcelDate(legalizationDate),
                 left, left + 126, y + 10, regular, bold);
         drawHeaderField(canvas, "Fecha anticipo dinero:",
                 profile.hasAdvance ? displayExcelDate(profile.advanceDate) : "",
                 315, 447, y + 10, regular, bold);
         y += 15;
+        drawHeaderRow(canvas, left, y, 15, line);
         drawHeaderField(canvas, "Nombre empleado:", profile.employee,
                 left, left + 126, y + 10, regular, bold);
         y += 15;
+        drawHeaderRow(canvas, left, y, 15, line);
         drawHeaderField(canvas, "Valor del anticipo:",
                 profile.hasAdvance ? formatExcelMoney(profile.advanceAmount) : "",
                 left, left + 126, y + 10, regular, bold);
         y += 15;
+        drawHeaderRow(canvas, left, y, 15, line);
         drawHeaderField(canvas, "Valor total de transporte:", formatExcelMoney(total),
                 left, left + 126, y + 10, regular, bold);
         y += 15;
+        drawHeaderRow(canvas, left, y, 15, line);
         drawHeaderField(canvas, "Saldo pendiente:", formatExcelMoney(balance),
                 left, left + 126, y + 10, regular, bold);
         y += 15 + 12.75f;
@@ -642,6 +647,14 @@ public final class MainActivity extends Activity {
                                  float valueX, float baseline, Paint regular, Paint bold) {
         canvas.drawText(label, labelX, baseline, bold);
         canvas.drawText(value, valueX, baseline, regular);
+    }
+
+    private void drawHeaderRow(Canvas canvas, float left, float y, float height, Paint line) {
+        float right = 584f;
+        canvas.drawRect(left, y, right, y + height, line);
+        canvas.drawLine(left + 126f, y, left + 126f, y + height, line);
+        canvas.drawLine(left + 315f, y, left + 315f, y + height, line);
+        canvas.drawLine(left + 447f, y, left + 447f, y + height, line);
     }
 
     private void drawWrappedCell(Canvas canvas, String value, float x, float top,
