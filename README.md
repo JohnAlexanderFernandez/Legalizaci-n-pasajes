@@ -45,3 +45,16 @@ APK. Mantén la misma clave de firma usada para instalar la aplicación; sin ell
 Android no aceptará la APK como actualización. Las instalaciones anteriores a
 la versión que incorpora esta comprobación deben actualizarse manualmente una
 vez.
+
+## Instalar en iPhone o iPad
+
+El proyecto también incluye una versión web instalable en iOS dentro de la carpeta
+[`ios/`](./ios). iOS no instala directamente el archivo APK de Android.
+
+1. Publica la carpeta `ios` en HTTPS (por ejemplo, GitHub Pages, Netlify o
+   cualquier servidor web seguro).
+2. Abre la dirección desde Safari.
+3. Pulsa **Compartir** y después **Agregar a pantalla de inicio**.
+
+La PWA guarda los datos en el navegador y permite abrir el reporte desde el
+menú de impresión de iOS para guardarlo o compartirlo como PDF.
