@@ -544,8 +544,8 @@ public final class MainActivity extends Activity {
         canvas.scale(scale, scale);
 
         Bitmap logo = BitmapFactory.decodeResource(getResources(), R.drawable.excel_logo);
+        float logoWidth = 138f;
         if (logo != null) {
-            float logoWidth = 138f;
             float logoHeight = logoWidth * logo.getHeight() / logo.getWidth();
             canvas.drawBitmap(logo, null,
                     new android.graphics.RectF(left, top + (titleHeight - logoHeight) / 2,
@@ -554,10 +554,9 @@ public final class MainActivity extends Activity {
 
         Paint title = new Paint(bold);
         title.setTextSize(18);
-        title.setTextAlign(Paint.Align.CENTER);
-        canvas.drawText("LEGALIZACION DE TRANSPORTES", PAGE_WIDTH / 2f,
-                top + 28, title);
         title.setTextAlign(Paint.Align.LEFT);
+        canvas.drawText("LEGALIZACION DE TRANSPORTES", left + logoWidth + 8,
+                top + 28, title);
 
         float y = top + titleHeight;
         drawHeaderRow(canvas, left, y, 15, line);
@@ -565,7 +564,7 @@ public final class MainActivity extends Activity {
                 left, left + 126, y + 10, regular, bold);
         drawHeaderField(canvas, "Fecha anticipo dinero:",
                 profile.hasAdvance ? displayExcelDate(profile.advanceDate) : "",
-                315, 447, y + 10, regular, bold);
+                343, 475, y + 10, regular, bold);
         y += 15;
         drawHeaderRow(canvas, left, y, 15, line);
         drawHeaderField(canvas, "Nombre empleado:", profile.employee,
@@ -608,11 +607,12 @@ public final class MainActivity extends Activity {
                 canvas.drawRect(x, y, x + widths[column], y + dataRowHeight, line);
                 if (column == 0 || column == 2) {
                     regular.setTextAlign(Paint.Align.RIGHT);
-                    canvas.drawText(values[column], x + widths[column] - 5, y + 22, regular);
+                    canvas.drawText(values[column], x + widths[column] - 5,
+                            centeredBaseline(y, dataRowHeight, regular), regular);
                     regular.setTextAlign(Paint.Align.LEFT);
                 } else {
-                    drawWrappedCell(canvas, values[column], x + 5, y + 13,
-                            widths[column] - 10, dataRowHeight - 13, regular);
+                    drawWrappedCell(canvas, values[column], x + 5, y,
+                            widths[column] - 10, dataRowHeight, regular);
                 }
                 x += widths[column];
             }
@@ -673,6 +673,11 @@ public final class MainActivity extends Activity {
             canvas.drawText(lines.get(index), x, baseline + index * lineHeight, paint);
         }
         canvas.restore();
+    }
+
+    private float centeredBaseline(float top, float height, Paint paint) {
+        Paint.FontMetrics metrics = paint.getFontMetrics();
+        return top + height / 2 - (metrics.ascent + metrics.descent) / 2;
     }
 
     private List<String> wrap(String value, Paint paint, float maxWidth) {
