@@ -1,0 +1,22 @@
+{
+  "name": "Legalizacion de pasajes",
+  "short_name": "Pasajes",
+  "description": "Registro de pasajes y reporte PDF para iPhone y iPad",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6f7",
+  "theme_color": "#176b87",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
